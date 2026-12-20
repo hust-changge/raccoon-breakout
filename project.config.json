@@ -1,0 +1,21 @@
+{
+  "projectname": "浣熊突围",
+  "description": "单指走位、自动射击的西部生存小游戏",
+  "appid": "touristappid",
+  "compileType": "game",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "tests" },
+      { "type": "folder", "value": "tools" },
+      { "type": "folder", "value": "dist" },
+      { "type": "file", "value": "index.html" },
+      { "type": "file", "value": "preview.js" },
+      { "type": "file", "value": "README.md" }
+    ]
+  }
+}

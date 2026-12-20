@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#35201e">
+  <title>浣熊突围</title>
+  <style>
+    :root{--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#30201c}
+    body{display:grid;place-items:center;isolation:isolate}
+    body:before,body:after{content:"";position:fixed;inset:-50px;z-index:-1}
+    body:before{background:url(assets/cover.jpg) center 48% / cover;filter:blur(24px) saturate(.72)}
+    body:after{background:radial-gradient(ellipse at center,rgba(48,20,7,.2),rgba(27,14,13,.72))}
+    canvas{display:block;width:min(100vw,51vh);height:100vh;width:min(100vw,51dvh);height:100dvh;
+      box-shadow:0 0 0 2px #2a1612,0 0 48px #1e0d0b99;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+    @media(max-width:600px) and (orientation:portrait){canvas{width:100vw}}
+  </style>
+</head>
+<body>
+  <canvas aria-label="浣熊突围。回车开局，拖动或用方向键移动，自动射击，空格暂停。"></canvas>
+  <!-- Load the same CommonJS modules as game.js, including from file://. -->
+  <script>
+    const module = {}, modules = {}
+    const embedded = {}
+    function require(path) { return modules[path] }
+  </script>
+  <script src="js/model.js"></script><script>modules['./model.js']=module.exports</script>
+  <script src="js/waves.js"></script><script>modules['./waves.js']=module.exports</script>
+  <script src="js/progress.js"></script><script>modules['./progress.js']=module.exports</script>
+  <script src="js/field.js"></script><script>modules['./field.js']=module.exports</script>
+  <script src="js/battle.js"></script><script>modules['./battle.js']=module.exports</script>
+  <script src="js/draw.js"></script><script>modules['./draw.js']=module.exports</script>
+  <script src="js/scene.js"></script><script>modules['./scene.js']=module.exports</script>
+  <script src="js/menu.js"></script><script>modules['./menu.js']=module.exports</script>
+  <script src="js/audio.js"></script><script>modules['./audio.js']=module.exports</script>
+  <script src="js/app.js"></script><script>modules['./app.js']=module.exports</script>
+  <script src="preview.js"></script>
+</body>
+</html>
